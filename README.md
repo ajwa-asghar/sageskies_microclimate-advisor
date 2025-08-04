@@ -134,13 +134,6 @@ All endpoints return JSON responses with appropriate HTTP status codes and error
 
 ## Deployment
 
-### Render (Recommended)
-1. Push code to GitHub repository
-2. Connect repository to Render dashboard
-3. Configure environment variables
-4. Deploy using render.yaml configuration
-
-### Alternative Platforms
 - **Railway**: Use railway.json configuration
 - **Vercel**: Use vercel.json configuration
 - **Fly.io**: Use fly.toml configuration
