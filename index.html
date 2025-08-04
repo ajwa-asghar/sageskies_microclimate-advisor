@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SageSkies - We read the sky so you don't have to</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-cloud-sun"></i>
+                <h1>SageSkies</h1>
+            </div>
+            <div class="header-controls">
+                <button class="reset-btn" onclick="resetSearch()" id="resetBtn" style="display: none;">
+                    <i class="fas fa-search"></i>
+                    New Search
+                </button>
+                <button class="theme-btn" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header with Search -->
+            <header class="main-header">
+                <div class="hero-section">
+                    <div class="hero-content">
+                        <div class="hero-title-container">
+                            <i class="fas fa-cloud-sun hero-icon"></i>
+                            <h1 class="hero-title">SageSkies</h1>
+                        </div>
+                        <p class="hero-tagline">we read the sky so you don't have to</p>
+                    </div>
+                </div>
+                <div class="header-controls">
+                    <button class="reset-btn" onclick="resetSearch()" id="resetBtn" style="display: none;">
+                        <i class="fas fa-search"></i>
+                        New Search
+                    </button>
+                    <button class="theme-btn" onclick="toggleTheme()">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Search Section -->
+            <section class="search-section" id="searchSection">
+                <div class="search-container">
+                    <div class="welcome-message">
+                        <h2>Discover Your Perfect Weather</h2>
+                        <p>Get personalized advice for clothing, activities, and more based on real-time weather data.</p>
+                    </div>
+                    <div class="search-box">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="locationInput" placeholder="Enter location..." autocomplete="off">
+                        <button class="search-btn" onclick="handleSearch()">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <div class="search-results" id="searchResults"></div>
+                    <div class="feature-highlights">
+                        <div class="feature-item">
+                            <i class="fas fa-tshirt"></i>
+                            <span>Smart Clothing Tips</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-hiking"></i>
+                            <span>Activity Suggestions</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-seedling"></i>
+                            <span>Plant Care Advice</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Container -->
+            <div class="results-container" id="resultsContainer" style="display: none;">
+                <!-- Weather Summary -->
+                <section class="weather-summary" id="weatherSection">
+                    <div class="weather-card">
+                        <div class="weather-header">
+                            <div class="location-info">
+                                <h3 id="locationName"></h3>
+                                <p id="locationDetails"></p>
+                            </div>
+                            <div class="weather-icon">
+                                <i id="weatherIcon"></i>
+                            </div>
+                        </div>
+                        <div class="weather-main">
+                            <div class="temperature">
+                                <span id="temperature"></span>
+                            </div>
+                            <div class="weather-description">
+                                <span id="weatherDescription"></span>
+                            </div>
+                        </div>
+                        <div class="weather-stats">
+                            <div class="stat">
+                                <i class="fas fa-wind"></i>
+                                <div class="stat-content">
+                                    <span class="stat-value" id="windSpeed"></span>
+                                    <span class="stat-label">Wind</span>
+                                </div>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-tint"></i>
+                                <div class="stat-content">
+                                    <span class="stat-value" id="humidity"></span>
+                                    <span class="stat-label">Humidity</span>
+                                </div>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-cloud-rain"></i>
+                                <div class="stat-content">
+                                    <span class="stat-value" id="precipitation"></span>
+                                    <span class="stat-label">Rain</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Advice Cards Grid -->
+                <section class="advice-section" id="adviceSection">
+                    <div class="advice-grid">
+                        <div class="advice-card" data-type="clothing">
+                            <div class="card-icon">
+                                <i class="fas fa-tshirt"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3>What to Wear</h3>
+                                <div class="advice-content" id="clothingAdvice"></div>
+                            </div>
+                        </div>
+                        <div class="advice-card" data-type="activities">
+                            <div class="card-icon">
+                                <i class="fas fa-hiking"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3>Activities</h3>
+                                <div class="advice-content" id="activitiesAdvice"></div>
+                            </div>
+                        </div>
+                        <div class="advice-card" data-type="plant">
+                            <div class="card-icon">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3>Plant Care</h3>
+                                <div class="advice-content" id="plantAdvice"></div>
+                            </div>
+                        </div>
+                        <div class="advice-card" data-type="tips">
+                            <div class="card-icon">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3>Tips</h3>
+                                <div class="advice-content" id="tipsAdvice"></div>
+                            </div>
+                        </div>
+                        <div class="advice-card" data-type="health">
+                            <div class="card-icon">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3>Health</h3>
+                                <div class="advice-content" id="healthAdvice"></div>
+                            </div>
+                        </div>
+                        <div class="advice-card" data-type="energy">
+                            <div class="card-icon">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3>Energy</h3>
+                                <div class="advice-content" id="energyAdvice"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Floating Chat Panel -->
+            <div class="chat-panel" id="chatPanel">
+                <div class="chat-header">
+                    <h3><i class="fas fa-robot"></i> AI Assistant</h3>
+                    <button class="chat-toggle" onclick="toggleChat()">
+                        <i class="fas fa-chevron-up"></i>
+                    </button>
+                </div>
+                <div class="chat-content" id="chatContent">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message assistant">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <p>Hello! I'm your weather assistant. Ask me anything about the weather, clothing recommendations, or outdoor activities!</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-container">
+                        <div class="chat-input-box">
+                            <input type="text" id="chatInput" placeholder="Ask about weather..." onkeypress="handleChatKeyPress(event)">
+                            <button class="send-btn" onclick="sendMessage()">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <div class="chat-suggestions">
+                            <button class="suggestion-btn" onclick="sendSuggestion('What should I wear today?')">What should I wear?</button>
+                            <button class="suggestion-btn" onclick="sendSuggestion('What outdoor activities are good?')">Outdoor activities?</button>
+                            <button class="suggestion-btn" onclick="sendSuggestion('How should I care for my plants?')">Plant care tips?</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Display -->
+            <section class="error-section" id="errorSection" style="display: none;">
+                <div class="error-card">
+                    <div class="error-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h2 class="error-title">well, that's embarrassing lol</h2>
+                    <p class="error-message" id="errorMessage"></p>
+                    <button class="retry-btn" onclick="retrySearch()">
+                        <i class="fas fa-redo"></i>
+                        Try Again
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
